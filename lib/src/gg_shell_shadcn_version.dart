@@ -9,4 +9,4 @@
 // coverage:ignore-file
 
 /// The version of the `gg_shell_shadcn` package.
-const String ggShellShadcnVersion = '0.0.1';
+const String ggShellShadcnVersion = '1.0.0';
