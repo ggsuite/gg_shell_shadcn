@@ -9,10 +9,18 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  gg_json: ^4.3.0
+  gg_shell: ^0.0.1
+  gg_shell_core: ^0.0.1
+  gg_tree: ^2.9.0
+  material_ui: ^1.11.0
+  shadcn_ui: ^0.61.2
 
 dev_dependencies:
   dna_ggsuite: ^3.0.0
   flutter_lints: ^6.0.0
   flutter_test:
     sdk: flutter
+  gg_tree_supply_chain: ^0.0.1
   helix: ^1.19.0
+  supply_chain: ^5.7.0

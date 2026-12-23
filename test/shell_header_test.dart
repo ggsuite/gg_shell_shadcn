@@ -1,0 +1,73 @@
+// @license
+// Copyright (c) ggsuite
+//
+// Use of this source code is governed by terms that can be
+// found in the LICENSE file in the root of this package.
+
+import 'package:flutter/widgets.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:gg_shell/gg_shell.dart';
+import 'package:gg_shell_shadcn/gg_shell_shadcn.dart';
+
+import 'garden.dart';
+
+void main() {
+  group('ShellHeader', () {
+    testShell('shows titles, or the search field while searching', (
+      tester,
+    ) async {
+      final runtime = await show(tester);
+      await tap(tester, icon('search'));
+      expect(find.text('Garden'), findsNothing);
+      expect(find.text('Find something'), findsOneWidget);
+      await tester.enterText(find.byType(EditableText), 'wat');
+      await tester.pumpAndSettle();
+      expect(runtime.query.value, 'wat');
+
+      // The text may also come from outside
+      runtime.query.value = 'mulch';
+      await tester.pumpAndSettle();
+      final field = tester.widget<EditableText>(find.byType(EditableText));
+      expect(field.controller.text, 'mulch');
+    });
+
+    testShell('shows a dot for every step, which leads back', (tester) async {
+      final semantics = tester.ensureSemantics();
+      final runtime = await show(tester, at: '/setup');
+      await tap(tester, ear(isRight: true));
+      await tap(tester, ear(isRight: true));
+      expect('${runtime.shell.navigation.uri}', '/setup/c');
+      for (final label in ['First, done', 'Second, incomplete']) {
+        expect(find.bySemanticsLabel(label), findsOneWidget);
+      }
+      await tap(tester, find.bySemanticsLabel('First, done'));
+      expect('${runtime.shell.navigation.uri}', '/setup/a');
+      expect(find.bySemanticsLabel(RegExp('Third, ')), findsOneWidget);
+      semantics.dispose();
+    });
+
+    testShell('paints again with another look', (tester) async {
+      final runtime = await show(tester, at: '/beds');
+      const color = Color(0xFF123456);
+      await tester.pumpWidget(
+        ShellApp(
+          runtime: runtime,
+          look: const ShadcnLook(
+            theme: ShadcnShellTheme(
+              colors: ShellColors(ear: color, hint: color, line: color),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      expect(tester.element(find.text('Mulch')).shellTheme.colors.ear, color);
+    });
+  });
+
+  testShell('ShellEar runs the action of its corner', (tester) async {
+    final runtime = await show(tester, at: '/beds');
+    await tap(tester, ear(isRight: false));
+    expect('${runtime.shell.navigation.uri}', '/');
+  });
+}
