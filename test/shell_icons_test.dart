@@ -9,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:gg_shell/gg_shell.dart';
 import 'package:gg_shell_core/gg_shell_core.dart';
 import 'package:gg_shell_shadcn/gg_shell_shadcn.dart';
+import 'package:gg_shell_test/gg_shell_test.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 import 'garden.dart';
@@ -67,7 +68,7 @@ void main() {
     await show(tester);
     expect(
       find.descendant(
-        of: icon('garden.rose'),
+        of: find.shellIcon('garden.rose'),
         matching: find.byType(SvgPicture),
       ),
       findsOneWidget,

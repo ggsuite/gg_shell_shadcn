@@ -13,6 +13,7 @@ import 'package:gg_json/gg_json.dart';
 import 'package:gg_shell/gg_shell.dart';
 import 'package:gg_shell_core/gg_shell_core.dart';
 import 'package:gg_shell_shadcn/gg_shell_shadcn.dart';
+import 'package:gg_shell_test/gg_shell_test.dart';
 import 'package:gg_tree/gg_tree.dart';
 import 'package:gg_tree_supply_chain/gg_tree_supply_chain.dart';
 import 'package:supply_chain/supply_chain.dart';
@@ -189,43 +190,15 @@ Future<ShellRuntime> show(
   ShellLook look = const ShadcnLook(),
   String at = '/',
   List<String> languages = const ['en'],
-}) async {
-  tester.view
-    ..physicalSize = const Size(844, 390)
-    ..devicePixelRatio = 1;
-  addTearDown(tester.view.reset);
-
-  final runtime = ShellRuntime(module, languages: languages);
-  await tester.pumpWidget(
-    DefaultAssetBundle(
-      bundle: SvgBundle(),
-      child: ShellApp(key: UniqueKey(), runtime: runtime, look: look),
-    ),
-  );
-  runtime.shell.navigate(at);
-  await tester.pumpAndSettle();
-  return runtime;
-}
-
-/// The supply chain checks for a few milliseconds whether nodes take too
-/// long. No timer must be left at the end of a test.
-void testShell(String name, Future<void> Function(WidgetTester) body) =>
-    testWidgets(name, (tester) async {
-      await body(tester);
-      await tester.pumpWidget(const SizedBox());
-      await tester.pump(const Duration(milliseconds: 50));
-    });
-
-/// Taps and waits
-Future<void> tap(WidgetTester tester, Finder finder) async {
-  await tester.tap(finder);
-  await tester.pumpAndSettle();
-}
+}) => showShell(
+  tester,
+  module,
+  look: look,
+  at: at,
+  languages: languages,
+  wrap: (shell) => DefaultAssetBundle(bundle: SvgBundle(), child: shell),
+);
 
 /// A corner button
 Finder ear({required bool isRight}) =>
     find.byWidgetPredicate((e) => e is ShellEar && e.isRight == isRight);
-
-/// An icon by its id
-Finder icon(String id) =>
-    find.byWidgetPredicate((e) => e is ShellIcon && e.id == id);

@@ -26,6 +26,7 @@
       "gg_json": "Json, the type of all data in the UI tree",
       "gg_shell": "ShellLook, ShellControl, ShellNodeBuilder, ShellActionTarget, ShellHints",
       "gg_shell_core": "UiNode, UiKey, ShellReader, searchTree, texts",
+      "gg_shell_test": "testShell, showShell, tapAndSettle, shellIcon: only in the tests",
       "gg_tree": "Tree: the places that are shown",
     },
 

@@ -8,6 +8,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gg_shell_core/gg_shell_core.dart';
 import 'package:gg_shell_shadcn/gg_shell_shadcn.dart';
+import 'package:gg_shell_test/gg_shell_test.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 import 'garden.dart';
@@ -19,7 +20,7 @@ void main() {
       final beds = runtime.tree.childByPath('/beds');
       Object? value(String key) => UiNode(beds).values[key];
 
-      await tap(tester, find.byType(ShadSwitch));
+      await tester.tapAndSettle(find.byType(ShadSwitch));
       expect(value('mulch'), isTrue);
 
       // A drag is one step in the history
@@ -55,7 +56,7 @@ void main() {
         ('Half shade', 'sun', 'half'),
       ]) {
         await tester.ensureVisible(find.text(option));
-        await tap(tester, find.text(option));
+        await tester.tapAndSettle(find.text(option));
         expect(UiNode(rose).values[key], value);
       }
     });
@@ -65,22 +66,22 @@ void main() {
       final rose = runtime.tree.childByPath('/beds/rose');
       // The soil of the rose is the one of the beds
       expect(find.textContaining('Beds'), findsWidgets);
-      await tap(tester, find.text('Clay'));
+      await tester.tapAndSettle(find.text('Clay'));
       final own = pickText(ShellText.ownValue.shipped, ['en']);
       expect(find.text(own), findsOneWidget);
-      await tap(tester, find.text(own));
+      await tester.tapAndSettle(find.text(own));
       expect(UiNode(rose).values, isEmpty);
     });
 
     testShell('a trigger asks, or says why it is not possible', (tester) async {
       final runtime = await show(tester, at: '/beds');
       await tester.ensureVisible(find.text('Never'));
-      await tap(tester, find.text('Never'));
+      await tester.tapAndSettle(find.text('Never'));
       expect(find.text('It is winter'), findsOneWidget);
       // A tap anywhere closes the hint
-      await tap(tester, icon('garden.rose'));
+      await tester.tapAndSettle(find.shellIcon('garden.rose'));
       expect(find.text('It is winter'), findsNothing);
-      await tap(tester, find.text('Clear it'));
+      await tester.tapAndSettle(find.text('Clear it'));
       expect(runtime.shell.prompt, isNotNull);
       expect(find.text('A note'), findsOneWidget);
     });

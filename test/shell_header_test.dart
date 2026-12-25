@@ -9,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:gg_shell/gg_shell.dart';
 import 'package:gg_shell_core/gg_shell_core.dart';
 import 'package:gg_shell_shadcn/gg_shell_shadcn.dart';
+import 'package:gg_shell_test/gg_shell_test.dart';
 
 import 'garden.dart';
 
@@ -18,7 +19,7 @@ void main() {
       tester,
     ) async {
       final runtime = await show(tester);
-      await tap(tester, icon('search'));
+      await tester.tapAndSettle(find.shellIcon('search'));
       expect(find.text('Garden'), findsNothing);
       expect(find.text('Find something'), findsOneWidget);
       await tester.enterText(find.byType(EditableText), 'wat');
@@ -53,9 +54,9 @@ void main() {
         expect(tester.testTextInput.isVisible, isFalse);
 
         // Closed and opened again by the user
-        await tap(tester, icon('search').last);
+        await tester.tapAndSettle(find.shellIcon('search').last);
         expect(input, findsNothing);
-        await tap(tester, icon('search'));
+        await tester.tapAndSettle(find.shellIcon('search'));
         expect(field().focusNode.hasFocus, isTrue);
       },
     );
@@ -63,13 +64,13 @@ void main() {
     testShell('shows a dot for every step, which leads back', (tester) async {
       final semantics = tester.ensureSemantics();
       final runtime = await show(tester, at: '/setup');
-      await tap(tester, ear(isRight: true));
-      await tap(tester, ear(isRight: true));
+      await tester.tapAndSettle(ear(isRight: true));
+      await tester.tapAndSettle(ear(isRight: true));
       expect('${runtime.shell.navigation.uri}', '/setup/c');
       for (final label in ['First, done', 'Second, incomplete']) {
         expect(find.bySemanticsLabel(label), findsOneWidget);
       }
-      await tap(tester, find.bySemanticsLabel('First, done'));
+      await tester.tapAndSettle(find.bySemanticsLabel('First, done'));
       expect('${runtime.shell.navigation.uri}', '/setup/a');
       expect(find.bySemanticsLabel(RegExp('Third, ')), findsOneWidget);
       semantics.dispose();
@@ -96,7 +97,7 @@ void main() {
 
   testShell('ShellEar runs the action of its corner', (tester) async {
     final runtime = await show(tester, at: '/beds');
-    await tap(tester, ear(isRight: false));
+    await tester.tapAndSettle(ear(isRight: false));
     expect('${runtime.shell.navigation.uri}', '/');
   });
 }
