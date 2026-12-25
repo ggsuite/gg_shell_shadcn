@@ -8,13 +8,14 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gg_shell/gg_shell.dart';
 import 'package:gg_shell_core/gg_shell_core.dart';
+import 'package:gg_shell_test/gg_shell_test.dart';
 
 import 'garden.dart';
 
 void main() {
   Future<ShellRuntime> search(WidgetTester tester, String query) async {
     final runtime = await show(tester, languages: ['en', 'de']);
-    await tap(tester, icon('search'));
+    await tester.tapAndSettle(find.shellIcon('search'));
     await tester.enterText(find.byType(EditableText), query);
     await tester.pumpAndSettle();
     return runtime;
@@ -35,7 +36,7 @@ void main() {
       final runtime = await search(tester, 'wasser');
       expect(find.text('de: Wasser'), findsOneWidget);
       expect(find.text('Garden › Beds'), findsOneWidget);
-      await tap(tester, find.text('Water'));
+      await tester.tapAndSettle(find.text('Water'));
       expect('${runtime.shell.navigation.uri}', '/beds');
       expect(runtime.shell.isSearching, isFalse);
       expect(runtime.shell.focused?.key, 'water');
@@ -43,7 +44,7 @@ void main() {
 
     testShell('opens a place without a help', (tester) async {
       final runtime = await search(tester, 'rose');
-      await tap(tester, find.text('Rose'));
+      await tester.tapAndSettle(find.text('Rose'));
       expect('${runtime.shell.navigation.uri}', '/beds/rose');
       expect(runtime.shell.focused, isNull);
     });

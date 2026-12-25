@@ -8,6 +8,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gg_shell_core/gg_shell_core.dart';
 import 'package:gg_shell_shadcn/gg_shell_shadcn.dart';
+import 'package:gg_shell_test/gg_shell_test.dart';
 
 import 'garden.dart';
 
@@ -17,7 +18,7 @@ void main() {
       await show(tester, at: '/beds');
       Finder help(String text) => find.textContaining(text, findRichText: true);
       expect(help('All beds'), findsOneWidget);
-      await tap(tester, find.text('Water'));
+      await tester.tapAndSettle(find.text('Water'));
       expect(help('How much water'), findsOneWidget);
     });
 
@@ -51,17 +52,17 @@ void main() {
 
       await ask();
       // A tap on the question itself is no answer, one beside it is
-      await tap(tester, find.text('Clear the bed?'));
+      await tester.tapAndSettle(find.text('Clear the bed?'));
       expect(runtime.shell.prompt, isNotNull);
       await tester.tapAt(const Offset(10, 200));
       await tester.pumpAndSettle();
       expect(runtime.shell.prompt, isNull);
 
       await ask();
-      await tap(tester, find.text('No'));
+      await tester.tapAndSettle(find.text('No'));
       expect(UiNode(beds).values['water'], 30);
       await ask();
-      await tap(tester, find.text('Yes'));
+      await tester.tapAndSettle(find.text('Yes'));
       expect(UiNode(beds).values['water'], 0);
     });
 
@@ -72,7 +73,7 @@ void main() {
       double opacity() => tester
           .widget<AnimatedOpacity>(
             find.ancestor(
-              of: icon('bot'),
+              of: find.shellIcon('bot'),
               matching: find.byType(AnimatedOpacity),
             ),
           )

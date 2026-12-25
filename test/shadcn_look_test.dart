@@ -9,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:gg_shell/gg_shell.dart';
 import 'package:gg_shell_core/gg_shell_core.dart';
 import 'package:gg_shell_shadcn/gg_shell_shadcn.dart';
+import 'package:gg_shell_test/gg_shell_test.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 import 'garden.dart';
@@ -45,7 +46,7 @@ void main() {
       );
       expect(find.text('MY FRAME'), findsOneWidget);
       expect(find.byType(ShellHeader), findsNothing);
-      await tap(tester, find.byType(ShadSwitch));
+      await tester.tapAndSettle(find.byType(ShadSwitch));
       expect(UiValue(runtime.tree.childByPath('/beds/mulch')).value, isTrue);
     });
 
