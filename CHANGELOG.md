@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- Focus the search field only when the user has opened it
+
 ## 1.0.0 - 2026-12-23
 
 ### Added

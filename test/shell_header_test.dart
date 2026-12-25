@@ -7,6 +7,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gg_shell/gg_shell.dart';
+import 'package:gg_shell_core/gg_shell_core.dart';
 import 'package:gg_shell_shadcn/gg_shell_shadcn.dart';
 
 import 'garden.dart';
@@ -30,6 +31,34 @@ void main() {
       final field = tester.widget<EditableText>(find.byType(EditableText));
       expect(field.controller.text, 'mulch');
     });
+
+    testShell(
+      'takes the focus only when the user has opened the search field',
+      (tester) async {
+        final runtime = await show(tester);
+        runtime.tree.childByPath('/beds').data[UiSlot.search] = rent(
+          search: 'all',
+          searchIsOpen: true,
+        )[UiSlot.search];
+        final input = find.descendant(
+          of: find.byType(ShellHeader),
+          matching: find.byType(EditableText),
+        );
+        EditableText field() => tester.widget<EditableText>(input);
+
+        // It is there with the place, without a keyboard
+        runtime.shell.navigate('/beds');
+        await tester.pumpAndSettle();
+        expect(field().focusNode.hasFocus, isFalse);
+        expect(tester.testTextInput.isVisible, isFalse);
+
+        // Closed and opened again by the user
+        await tap(tester, icon('search').last);
+        expect(input, findsNothing);
+        await tap(tester, icon('search'));
+        expect(field().focusNode.hasFocus, isTrue);
+      },
+    );
 
     testShell('shows a dot for every step, which leads back', (tester) async {
       final semantics = tester.ensureSemantics();
