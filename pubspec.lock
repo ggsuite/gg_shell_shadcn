@@ -384,10 +384,9 @@ packages:
   gg_shell:
     dependency: "direct main"
     description:
-      name: gg_shell
-      sha256: "801c671ba5620ab0175f38cb1f9ea2e347816c6151a1f5457f99b51ca07036eb"
-      url: "https://pub.dev"
-    source: hosted
+      path: "../gg_shell"
+      relative: true
+    source: path
     version: "1.0.0"
   gg_shell_core:
     dependency: "direct main"
