@@ -1,6 +1,6 @@
 name: gg_shell_shadcn
 description: "The look of gg_shell with shadcn_ui: header, corner buttons, footer, controls, tiles and icons, with colors and type of your choice."
-version: 1.1.0
+version: 1.1.1
 repository: https://github.com/ggsuite/gg_shell_shadcn.git
 
 environment:
