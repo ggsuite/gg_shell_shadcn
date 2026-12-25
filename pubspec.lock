@@ -393,10 +393,10 @@ packages:
     dependency: "direct main"
     description:
       name: gg_shell_core
-      sha256: f61af72429437aef291fe2e2e25d739df89ef082cc76faad78eecd65a6d9dcae
+      sha256: "4e64bc43369ac8db04bd37836f57e409056822c06cb28057c1119481dca12d34"
       url: "https://pub.dev"
     source: hosted
-    version: "1.0.0"
+    version: "1.2.0"
   gg_tree:
     dependency: "direct main"
     description:

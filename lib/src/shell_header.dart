@@ -50,7 +50,10 @@ class ShellHeader extends StatelessWidget {
               builder: (context, search) {
                 final isOpen = search is Json && search['isOpen'] == true;
                 return isOpen
-                    ? _SearchField(hint: search['hint'] as String)
+                    ? _SearchField(
+                        hint: search['hint'] as String,
+                        takesFocus: search['takesFocus'] == true,
+                      )
                     : const _Titles();
               },
             ),
@@ -175,9 +178,12 @@ class _Dot extends StatelessWidget {
 // #############################################################################
 /// The search field. What is typed belongs to the place renting the search.
 class _SearchField extends StatefulWidget {
-  const _SearchField({required this.hint});
+  const _SearchField({required this.hint, required this.takesFocus});
 
   final String hint;
+
+  /// False for a field that is open because its place wants it
+  final bool takesFocus;
 
   @override
   State<_SearchField> createState() => _SearchFieldState();
@@ -216,7 +222,7 @@ class _SearchFieldState extends State<_SearchField> {
     padding: const EdgeInsets.only(right: 12),
     child: ShadInput(
       controller: _controller,
-      autofocus: true,
+      autofocus: widget.takesFocus,
       placeholder: Text(widget.hint),
       onChanged: (text) => context.runtime.query.value = text,
       leading: ShellIcon(
