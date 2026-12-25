@@ -392,10 +392,11 @@ packages:
   gg_shell_core:
     dependency: "direct main"
     description:
-      path: "../gg_shell_core"
-      relative: true
-    source: path
-    version: "1.1.0"
+      name: gg_shell_core
+      sha256: "4e64bc43369ac8db04bd37836f57e409056822c06cb28057c1119481dca12d34"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.2.0"
   gg_tree:
     dependency: "direct main"
     description:
