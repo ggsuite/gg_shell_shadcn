@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.2.0 - 2026-12-27
+
+### Added
+
+- Add `StepTiles`, which shows all steps of a workflow in two columns
+
+### Changed
+
+- Make the dots of a workflow one button that opens the page with all steps
+- Say the position with words where the dots do not fit
+
 ## 1.1.1 - 2026-12-25
 
 ### Changed

@@ -13,6 +13,7 @@ import 'package:gg_shell_core/gg_shell_core.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 import 'shell_theme.dart';
+import 'step_tiles.dart';
 
 // #############################################################################
 /// The header: icon, title and subtitle or the search field, and the toolbar
@@ -94,85 +95,120 @@ class _Titles extends StatelessWidget {
 }
 
 // #############################################################################
-/// The subtitle, with a dot for each step when it is the one of a workflow
+/// The subtitle. The one of a workflow has a dot for each step, and is a single
+/// button as a whole: it opens the page with all steps.
 class _Subtitle extends StatelessWidget {
   const _Subtitle({required this.subtitle});
 
   final Json subtitle;
 
+  /// From one dot to the next
+  static const _pitch = 16.0;
+
+  /// What is left for the text at least
+  static const _minTextWidth = 60.0;
+
   // ...........................................................................
   @override
   Widget build(BuildContext context) {
     final steps = (subtitle['steps'] as List?)?.cast<Json>() ?? const [];
-    return Row(
-      children: [
-        for (final step in steps) _Dot(step: step, key: ValueKey(step['path'])),
-        if (steps.isNotEmpty) const SizedBox(width: 3),
-        Flexible(
-          child: Text(
-            subtitle['text'] as String,
-            style: context.shellTheme.small,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-          ),
-        ),
-      ],
+    final text = subtitle['text'] as String;
+    if (steps.isEmpty) {
+      return _buildText(context, text);
+    }
+
+    final position = _positionIn(context, steps);
+    final spoken = [text, ?position, _countOfDone(context, steps)].join(', ');
+    final line = SizedBox(
+      // The dots are small, what can be tapped is not
+      height: 24,
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final width = steps.length * _pitch + _minTextWidth;
+          final hasRoom = width <= constraints.maxWidth;
+          return Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (hasRoom) ...[
+                for (final step in steps) _buildDot(context, step),
+                const SizedBox(width: 3),
+              ],
+              Flexible(
+                child: _buildText(
+                  context,
+                  hasRoom ? text : [text, ?position].join(' · '),
+                ),
+              ),
+            ],
+          );
+        },
+      ),
     );
+
+    final action = subtitle['action'] as Json?;
+    return action == null
+        ? Semantics(
+            label: spoken,
+            child: ExcludeSemantics(child: line),
+          )
+        : ShellActionTarget(
+            action: action,
+            value: spoken,
+            child: ExcludeSemantics(child: line),
+          );
   }
-}
-
-// #############################################################################
-/// A step of a workflow. A tap opens it, if the user has been there before.
-class _Dot extends StatelessWidget {
-  const _Dot({super.key, required this.step});
-
-  final Json step;
 
   // ...........................................................................
-  static ShellText _statusText(String status) => switch (status) {
-    'current' => ShellText.stepCurrent,
-    'done' => ShellText.stepDone,
-    'problem' => ShellText.stepProblem,
-    _ => ShellText.stepPending,
-  };
+  Widget _buildText(BuildContext context, String text) => Text(
+    text,
+    style: context.shellTheme.small,
+    maxLines: 1,
+    overflow: TextOverflow.ellipsis,
+  );
 
   // ...........................................................................
-  @override
-  Widget build(BuildContext context) {
-    final status = step['status'] as String;
-    final color = switch (status) {
-      'current' => context.shellTheme.colors.text,
-      'done' => context.shellTheme.colors.done,
-      'problem' => context.shellTheme.colors.danger,
-      _ => context.shellTheme.colors.pending,
-    };
-    final canOpen = status == 'done' || status == 'problem';
-
-    return Semantics(
-      label: '${step['label']}, ${context.shellText(_statusText(status))}',
-      button: canOpen,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: canOpen
-            ? () => context.runtime.shell.navigate(step['path'] as String)
-            : null,
-        // The dot is small, what can be tapped is not
-        child: SizedBox(
-          width: 16,
-          height: 24,
-          child: Align(
-            alignment: Alignment.centerLeft,
-            child: AnimatedContainer(
-              duration: const Duration(milliseconds: 200),
-              width: 9,
-              height: 9,
-              decoration: BoxDecoration(shape: BoxShape.circle, color: color),
-            ),
-          ),
-        ),
+  Widget _buildDot(BuildContext context, Json step) {
+    final colors = context.shellTheme.colors;
+    return SizedBox(
+      key: ValueKey(step['path']),
+      width: _pitch,
+      child: Align(
+        alignment: Alignment.centerLeft,
+        child: ShellStepDot(switch (step['status']) {
+          'current' => colors.text,
+          'done' => colors.done,
+          'problem' => colors.danger,
+          _ => colors.pending,
+        }),
       ),
     );
   }
+
+  // ...........................................................................
+  /// Says at which step the user is. Null while it is none of them.
+  static String? _positionIn(BuildContext context, List<Json> steps) {
+    final index = steps.indexWhere((e) => e['status'] == 'current');
+    return index < 0
+        ? null
+        : _filled(context, ShellText.stepOf, {
+            'step': '${index + 1}',
+            'count': '${steps.length}',
+          });
+  }
+
+  // ...........................................................................
+  static String _countOfDone(BuildContext context, List<Json> steps) =>
+      _filled(context, ShellText.stepsDone, {
+        'done': '${steps.where((e) => e['status'] == 'done').length}',
+        'count': '${steps.length}',
+      });
+
+  // ...........................................................................
+  static String _filled(
+    BuildContext context,
+    ShellText id,
+    Map<String, String> values,
+  ) => context.text(context.runtime.shell.texts.filled(id, values));
 }
 
 // #############################################################################

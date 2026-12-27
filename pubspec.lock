@@ -345,10 +345,10 @@ packages:
     dependency: "direct main"
     description:
       name: gg_json
-      sha256: a6094996fcb1aa36f209060f0db1fefcd02fcd11649491763138331eb5dac253
+      sha256: ba2e50ead2085515e27194bd469bbc5d824d9f26ba5fd85a03b57f9106572e38
       url: "https://pub.dev"
     source: hosted
-    version: "4.3.0"
+    version: "4.4.0"
   gg_log:
     dependency: transitive
     description:
@@ -385,18 +385,18 @@ packages:
     dependency: "direct main"
     description:
       name: gg_shell
-      sha256: "347d6b8b568fbd503ceeacdc522493d498212f47e4ae42cdd73fa55a848a0fee"
+      sha256: "947887941b018dbefc224fed2897f93c716c3455c77637c43a32ef76ca01945e"
       url: "https://pub.dev"
     source: hosted
-    version: "1.0.1"
+    version: "1.1.0"
   gg_shell_core:
     dependency: "direct main"
     description:
       name: gg_shell_core
-      sha256: "4e64bc43369ac8db04bd37836f57e409056822c06cb28057c1119481dca12d34"
+      sha256: "369efbd2853c6c85f9c21c19c1b8a749a29889587a02aa5124e71ebb2e0796ae"
       url: "https://pub.dev"
     source: hosted
-    version: "1.2.0"
+    version: "1.4.0"
   gg_shell_test:
     dependency: "direct dev"
     description:
@@ -433,10 +433,10 @@ packages:
     dependency: transitive
     description:
       name: gg_tree_undo
-      sha256: "84e67b7ae3d8dd0c1f9f452c375fd70e8e5f5cebd49039d5cfc5e5aa31b7d8de"
+      sha256: d54fe047660285e1f6a91c11dbe42214bbc950134ad841b7a4a2ef0d4de1ccb4
       url: "https://pub.dev"
     source: hosted
-    version: "1.0.0"
+    version: "1.0.1"
   gg_value:
     dependency: transitive
     description:

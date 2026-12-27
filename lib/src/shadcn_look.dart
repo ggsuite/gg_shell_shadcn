@@ -17,6 +17,7 @@ import 'place_tiles.dart';
 import 'shell_icons.dart';
 import 'shell_screen.dart';
 import 'shell_theme.dart';
+import 'step_tiles.dart';
 
 // #############################################################################
 /// The look with the widgets of `shadcn_ui` and Lucide icons: corner buttons,
@@ -73,6 +74,11 @@ class ShadcnLook extends ShellLook {
   @override
   Widget buildPlace(BuildContext context, Tree<Json> place) =>
       ElementPage(place);
+
+  // ...........................................................................
+  @override
+  Widget buildSteps(BuildContext context, List<ShellStep> steps) =>
+      StepTiles(steps);
 
   // ...........................................................................
   @override
