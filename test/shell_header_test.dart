@@ -61,18 +61,67 @@ void main() {
       },
     );
 
-    testShell('shows a dot for every step, which leads back', (tester) async {
+    testShell('shows a dot for every step, all of them are one button', (
+      tester,
+    ) async {
       final semantics = tester.ensureSemantics();
       final runtime = await show(tester, at: '/setup');
+      String uri() => '${runtime.shell.navigation.uri}';
       await tester.tapAndSettle(ear(isRight: true));
       await tester.tapAndSettle(ear(isRight: true));
-      expect('${runtime.shell.navigation.uri}', '/setup/c');
-      for (final label in ['First, done', 'Second, incomplete']) {
-        expect(find.bySemanticsLabel(label), findsOneWidget);
-      }
-      await tester.tapAndSettle(find.bySemanticsLabel('First, done'));
-      expect('${runtime.shell.navigation.uri}', '/setup/a');
-      expect(find.bySemanticsLabel(RegExp('Third, ')), findsOneWidget);
+      expect(uri(), '/setup/c');
+
+      final dots = find.shellAction(StepsPage.action);
+      expect(
+        tester.getSemantics(dots),
+        isSemantics(
+          label: 'All steps',
+          value: 'Setup, Step 3 of 3, 1 of 3 done',
+          isButton: true,
+        ),
+      );
+
+      // A tap on the text counts as well, and the left ear closes the page
+      await tester.tapAndSettle(
+        find.descendant(of: dots, matching: find.text('Setup')),
+      );
+      expect(uri(), '/setup/c?setup-steps=all');
+      expect(find.text('All steps'), findsOneWidget);
+      expect(
+        find.descendant(of: ear(isRight: false), matching: find.shellIcon('x')),
+        findsOneWidget,
+      );
+      await tester.tapAndSettle(ear(isRight: false));
+      expect(uri(), '/setup/c');
+      semantics.dispose();
+    });
+
+    testShell('shows a subtitle without steps as a text', (tester) async {
+      final runtime = await show(tester);
+      runtime.tree.childByPath('/beds').data[UiSlot.subtitle] = 'In spring';
+      runtime.shell.navigate('/beds');
+      await tester.pumpAndSettle();
+      expect(find.text('In spring'), findsOneWidget);
+      expect(find.shellAction(StepsPage.action), findsNothing);
+    });
+
+    testShell('says it with words where the dots do not fit', (tester) async {
+      final runtime = await show(tester, at: '/setup');
+      tester.view.physicalSize = const Size(250, 390);
+      await tester.pumpAndSettle();
+      expect(find.text('Setup · Step 1 of 3'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+
+      // Dots without a page to open are no button
+      final semantics = tester.ensureSemantics();
+      runtime.tree.childByPath('/setup/setupSteps').parent = null;
+      runtime.supply.refresh();
+      await tester.pumpAndSettle();
+      expect(find.shellAction(StepsPage.action), findsNothing);
+      expect(
+        find.semantics.byLabel('Setup, Step 1 of 3, 0 of 3 done'),
+        findsOne,
+      );
       semantics.dispose();
     });
 
