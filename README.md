@@ -20,6 +20,7 @@ that, so that an app gets a complete surface without drawing anything:
 
 - A header with title, toolbar, search and the dots of a workflow, two corner
   buttons, and a footer with help
+- A page with all steps of a workflow in two columns, which the dots open
 - Controls for switches, choices, numbers, texts and buttons
 - Pages made of these controls, tiles, filtered tiles and search results
 
@@ -127,14 +128,15 @@ class GardenModule extends AppModule {
 
 ## How it works
 
-| You want to …                     | Use                                          |
-| --------------------------------- | -------------------------------------------- |
-| set colors, family, sizes, weights | `ShadcnShellTheme`, given to `ShadcnLook`   |
-| read them in a view of your own   | `context.shellTheme`                         |
-| draw a frame of your own          | extend `ShadcnLook`, override `buildFrame`   |
-| show the controls of a place      | `ElementPage`, `ElementList`                 |
-| open places                       | `PlaceTile`, `TileGrid`, `FilteredTiles`     |
-| show an icon of a font or an SVG  | `fontIcon`, `svgIcon`, `textIcon`            |
+| You want to …                         | Use                                        |
+| ------------------------------------- | ------------------------------------------ |
+| set colors, family, sizes, weights    | `ShadcnShellTheme`, given to `ShadcnLook`  |
+| read them in a view of your own       | `context.shellTheme`                       |
+| draw a frame of your own              | extend `ShadcnLook`, override `buildFrame` |
+| show the controls of a place          | `ElementPage`, `ElementList`               |
+| open places                           | `PlaceTile`, `TileGrid`, `FilteredTiles`   |
+| list files or other things like steps | `StepTiles`                                |
+| show an icon of a font or an SVG      | `fontIcon`, `svgIcon`, `textIcon`          |
 
 ## Status
 
