@@ -2,12 +2,10 @@
 
 ## Unreleased
 
-### Changed
+### Added
 
-- Draw the menu of a place and a pinned search field
-
-Add `ShellMenuButton` and `ShellMenu`, with reasons and a second menu
-Show the count in the search field, and a button that clears a pinned one
+- Add `ShellMenuButton` and `ShellMenu`, with reasons and a second menu
+- Show the count in the search field, and a button that clears a pinned one
 
 ## 1.2.0 - 2026-12-27
 
