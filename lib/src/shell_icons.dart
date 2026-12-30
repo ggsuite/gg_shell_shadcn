@@ -57,6 +57,7 @@ final Map<String, ShellIconBuilder> shellIcons = {
   'chevronLeft': fontIcon(LucideIcons.chevronLeft),
   'chevronRight': fontIcon(LucideIcons.chevronRight),
   'circleHelp': fontIcon(LucideIcons.circleHelp),
+  'ellipsisVertical': fontIcon(LucideIcons.ellipsisVertical),
   'lock': fontIcon(LucideIcons.lock),
   'redo2': fontIcon(LucideIcons.redo2),
   'search': fontIcon(LucideIcons.search),

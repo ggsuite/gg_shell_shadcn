@@ -6,6 +6,7 @@
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:gg_json/gg_json.dart';
 import 'package:gg_shell/gg_shell.dart';
 import 'package:gg_shell_core/gg_shell_core.dart';
 import 'package:gg_shell_shadcn/gg_shell_shadcn.dart';
@@ -60,6 +61,51 @@ void main() {
         expect(field().focusNode.hasFocus, isTrue);
       },
     );
+
+    testShell('shows the count, and a button that clears a pinned field', (
+      tester,
+    ) async {
+      final runtime = await show(tester);
+      Json search({bool isPinned = false, String? count}) => {
+        UiSlot.search: rent(
+          search: 'all',
+          searchIsPinned: isPinned,
+          searchCount: count,
+        )[UiSlot.search],
+      };
+      runtime.tree
+          .childByPath('/beds')
+          .data
+          .addAll(search(isPinned: true, count: '3 / 28'));
+      runtime.shell.navigate('/beds');
+      await tester.pumpAndSettle();
+
+      // It is there without a tap, instead of the title
+      final input = find.byType(EditableText).first;
+      EditableText field() => tester.widget<EditableText>(input);
+      expect(find.text('3 / 28'), findsOneWidget);
+      expect(find.text('Beds'), findsNothing);
+      expect(find.shellAction('search'), findsNothing);
+      expect(field().focusNode.hasFocus, isFalse);
+
+      await tester.enterText(input, 'mulch');
+      await tester.pumpAndSettle();
+      expect(runtime.query.value, 'mulch');
+      final clear = find.bySemanticsLabel('Clear the text');
+      await tester.tapAndSettle(clear);
+      expect(field().controller.text, '');
+      expect(field().focusNode.hasFocus, isTrue);
+
+      // One that is not pinned has a count, but no button of its own
+      runtime.shell.navigate('/');
+      await tester.pumpAndSettle();
+      runtime.tree.childByPath('/beds').data.addAll(search(count: '28'));
+      runtime.shell.navigate('/beds');
+      await tester.pumpAndSettle();
+      await tester.tapAndSettle(find.shellIcon('search'));
+      expect(find.text('28'), findsOneWidget);
+      expect(clear, findsNothing);
+    });
 
     testShell('shows a dot for every step, all of them are one button', (
       tester,
