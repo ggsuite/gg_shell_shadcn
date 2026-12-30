@@ -12,11 +12,13 @@ import 'package:gg_shell/gg_shell.dart';
 import 'package:gg_shell_core/gg_shell_core.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
+import 'shell_menu.dart';
 import 'shell_theme.dart';
 import 'step_tiles.dart';
 
 // #############################################################################
-/// The header: icon, title and subtitle or the search field, and the toolbar
+/// The header: icon, title and subtitle or the search field, the toolbar and
+/// the menu
 class ShellHeader extends StatelessWidget {
   /// Constructor
   const ShellHeader({super.key});
@@ -54,6 +56,8 @@ class ShellHeader extends StatelessWidget {
                     ? _SearchField(
                         hint: search['hint'] as String,
                         takesFocus: search['takesFocus'] == true,
+                        isPinned: search['isPinned'] == true,
+                        count: search['count'] as String?,
                       )
                     : const _Titles();
               },
@@ -61,6 +65,7 @@ class ShellHeader extends StatelessWidget {
           ),
           const _Toolbar(path: 'slots/toolbar'),
           const _Toolbar(path: 'slots/toolbarGlobal', isGlobal: true),
+          const ShellMenuButton(),
         ],
       ),
     ),
@@ -214,9 +219,20 @@ class _Subtitle extends StatelessWidget {
 // #############################################################################
 /// The search field. What is typed belongs to the place renting the search.
 class _SearchField extends StatefulWidget {
-  const _SearchField({required this.hint, required this.takesFocus});
+  const _SearchField({
+    required this.hint,
+    required this.takesFocus,
+    required this.isPinned,
+    required this.count,
+  });
 
   final String hint;
+
+  /// True for a field that stays open. It has a button that clears the text.
+  final bool isPinned;
+
+  /// What the place says about the result
+  final String? count;
 
   /// False for a field that is open because its place wants it
   final bool takesFocus;
@@ -266,8 +282,39 @@ class _SearchFieldState extends State<_SearchField> {
         size: 16,
         color: context.shellTheme.colors.muted,
       ),
+      trailing: widget.count == null && !widget.isPinned
+          ? null
+          : Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (widget.count case final count?)
+                  Text(count, style: context.shellTheme.small),
+                if (widget.isPinned) _buildClear(context),
+              ],
+            ),
     ),
   );
+
+  // ...........................................................................
+  Widget _buildClear(BuildContext context) {
+    final shell = context.runtime.shell;
+
+    // It belongs to the field, so the cursor stays where it is
+    return TextFieldTapRegion(
+      child: ShellTarget(
+        label: context.text(shell.texts[ShellText.clearSearch]),
+        onTap: () => shell.isSearching = false,
+        child: Padding(
+          padding: const EdgeInsets.only(left: 8),
+          child: ShellIcon(
+            'x',
+            size: 16,
+            color: context.shellTheme.colors.muted,
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 // #############################################################################
@@ -294,52 +341,19 @@ class _Toolbar extends StatelessWidget {
               color: context.shellTheme.colors.line,
             ),
           for (final button in buttons)
-            _ToolbarButton(button, key: ValueKey(button['action'])),
+            ShellActionTarget(
+              key: ValueKey(button['action']),
+              action: button,
+              child: HeaderButton(
+                icon: button['icon'] as String,
+                isEnabled: button['isEnabled'] == true,
+                isActive: button['isActive'] == true,
+              ),
+            ),
         ],
       );
     },
   );
-}
-
-// #############################################################################
-class _ToolbarButton extends StatelessWidget {
-  const _ToolbarButton(this.action, {super.key});
-
-  final Json action;
-
-  // ...........................................................................
-  @override
-  Widget build(BuildContext context) {
-    final isEnabled = action['isEnabled'] == true;
-    final isActive = action['isActive'] == true;
-
-    return ShellActionTarget(
-      action: action,
-      child: Container(
-        width: 28,
-        height: 28,
-        margin: const EdgeInsets.only(right: 6),
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: isActive
-              ? context.shellTheme.colors.accent
-              : context.shellTheme.colors.card,
-          borderRadius: BorderRadius.circular(7),
-          border: Border.all(color: context.shellTheme.colors.border),
-        ),
-        child: Opacity(
-          opacity: isEnabled ? 1 : 0.3,
-          child: ShellIcon(
-            action['icon'] as String,
-            size: 16,
-            color: isActive
-                ? context.shellTheme.colors.background
-                : context.shellTheme.colors.text,
-          ),
-        ),
-      ),
-    );
-  }
 }
 
 // #############################################################################

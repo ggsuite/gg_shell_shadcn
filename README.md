@@ -133,6 +133,7 @@ class GardenModule extends AppModule {
 | set colors, family, sizes, weights    | `ShadcnShellTheme`, given to `ShadcnLook`  |
 | read them in a view of your own       | `context.shellTheme`                       |
 | draw a frame of your own              | extend `ShadcnLook`, override `buildFrame` |
+| draw the menu of a place elsewhere    | `ShellMenuButton`, `ShellMenu`             |
 | show the controls of a place          | `ElementPage`, `ElementList`               |
 | open places                           | `PlaceTile`, `TileGrid`, `FilteredTiles`   |
 | list files or other things like steps | `StepTiles`                                |

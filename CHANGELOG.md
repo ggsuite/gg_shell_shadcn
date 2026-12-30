@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.0 - 2026-12-30
+
+### Added
+
+- Add `ShellMenuButton` and `ShellMenu`, with reasons and a second menu
+- Show the count in the search field, and a button that clears a pinned one
+
 ## 1.2.0 - 2026-12-27
 
 ### Added

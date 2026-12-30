@@ -16,6 +16,7 @@ export 'src/shadcn_look.dart';
 export 'src/shell_header.dart';
 export 'src/shell_hint_layer.dart';
 export 'src/shell_icons.dart';
+export 'src/shell_menu.dart' hide HeaderButton;
 export 'src/shell_screen.dart';
 export 'src/shell_theme.dart';
 export 'src/step_tiles.dart' hide ShellStepDot;

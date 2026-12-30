@@ -13,7 +13,7 @@
 
   // 1-3 bullet points: the problem space.
   "domain": [
-    "ShadcnLook: header, corner buttons, footer, prompt, hint bubble; replaceable frame",
+    "ShadcnLook: header with menu, count and pinned search, corner buttons, footer, prompt, hint bubble; replaceable frame",
     "dots of a workflow as one button; StepTiles: all steps in two columns",
     "controls: toggle, choice, number, text, trigger; ElementPage, PlaceTile, FilteredTiles, TreeSearchResults",
     "ShadcnShellTheme; fontIcon, svgIcon, textIcon",
