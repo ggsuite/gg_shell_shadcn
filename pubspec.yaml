@@ -10,8 +10,8 @@ dependencies:
   flutter:
     sdk: flutter
   gg_json: ^4.3.0
-  gg_shell: ^1.1.0
-  gg_shell_core: ^1.4.0
+  gg_shell: ^1.2.0
+  gg_shell_core: ^1.5.0
   gg_tree: ^2.9.0
   material_ui: ^1.11.0
   shadcn_ui: ^0.61.2
